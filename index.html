@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Football Tournament Management - 23 Use Cases</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://rsms.me/inter/inter.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">FT</div>
+      <div>
+        <h1>Football Tournament</h1>
+        <p class="muted">Hệ thống quản lý giải bóng đá</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#uc02" class="button btn-ghost"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+      <a href="#uc09" class="button"><i class="fas fa-trophy"></i> Đăng ký giải</a>
+    </nav>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Tổng đội bóng</div>
+      <div class="stat-value">24</div>
+      <div class="stat-desc">Mùa 2025</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Trận đã đấu</div>
+      <div class="stat-value">56</div>
+      <div class="stat-desc">Cập nhật realtime</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Sân vận động</div>
+      <div class="stat-value">8</div>
+      <div class="stat-desc">Hỗ trợ đặt vé</div>
+    </div>
+  </div>
+
+  <!-- UC01: SIGN UP -->
+  <section class="uc-card" id="uc01">
+    <h2><span class="uc-id">UC01</span> Đăng ký tài khoản</h2>
+    <form class="form-grid">
+      <div><label>Họ tên</label><input type="text" placeholder="Nguyễn Văn A" required></div>
+      <div><label>Email / SĐT</label><input type="text" placeholder="email@vd.com hoặc 09xxxxxxxx" required></div>
+      <div><label>Mật khẩu</label><input type="password" minlength="8" required></div>
+      <div><label>Xác nhận mật khẩu</label><input type="password" minlength="8" required></div>
+      <div><label>Vai trò</label><select><option>User</option><option>Team Manager</option><option>Organizer</option></select></div>
+      <div class="full">
+        <button class="button">Đăng ký</button>
+        <a href="#uc02" class="link">Đã có tài khoản? Đăng nhập</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- UC02: SIGN IN -->
+  <section class="uc-card" id="uc02">
+    <h2><span class="uc-id">UC02</span> Đăng nhập</h2>
+    <form>
+      <label>Email / SĐT</label><input type="text" required>
+      <label>Mật khẩu</label><input type="password" required>
+      <div class="checkbox"><input type="checkbox" id="rm"><label for="rm">Ghi nhớ đăng nhập</label></div>
+      <button class="button">Đăng nhập</button>
+      <a href="#uc04" class="link">Quên mật khẩu?</a>
+    </form>
+  </section>
+
+  <!-- UC03: LOGOUT -->
+  <section class="uc-card" id="uc03">
+    <h2><span class="uc-id">UC03</span> Đăng xuất</h2>
+    <p class="text-center">Bạn có chắc muốn đăng xuất?</p>
+    <div class="actions">
+      <button class="button btn-danger">Đăng xuất</button>
+      <button class="btn-ghost">Hủy</button>
+    </div>
+  </section>
+
+  <!-- UC04: FORGOT PASSWORD -->
+  <section class="uc-card" id="uc04">
+    <h2><span class="uc-id">UC04</span> Quên mật khẩu</h2>
+    <input type="text" placeholder="Nhập email hoặc số điện thoại">
+    <button class="button mt-1">Gửi liên kết đặt lại</button>
+    <p class="muted text-center mt-1">Chúng tôi đã gửi hướng dẫn nếu thông tin hợp lệ.</p>
+  </section>
+
+  <!-- UC05: PROFILE -->
+  <section class="uc-card" id="uc05">
+    <h2><span class="uc-id">UC05</span> Hồ sơ cá nhân</h2>
+    <div class="profile-grid">
+      <div class="avatar">
+        <div class="avatar-placeholder">AVT</div>
+        <button class="btn-ghost">Upload</button>
+      </div>
+      <div>
+        <label>Họ tên</label><input value="Nguyễn Viết Thắng">
+        <div class="row">
+          <div><label>Ngày sinh</label><input type="date"></div>
+          <div><label>SĐT</label><input value="090xxxxxxx"></div>
+        </div>
+        <label>Email</label><input value="thang@example.com" readonly>
+        <button class="button mt-2">Lưu thay đổi</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UC06: ACCOUNT MANAGEMENT -->
+  <section class="uc-card" id="uc06">
+    <h2><span class="uc-id">UC06</span> Quản lý tài khoản</h2>
+    <button class="button">Tạo tài khoản mới</button>
+    <table class="table mt-2">
+      <thead><tr><th>Tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Hành động</th></tr></thead>
+      <tbody>
+        <tr><td>Nguyễn V. Thắng</td><td>thang@example.com</td><td>Organizer</td><td><span class="pill success">Active</span></td><td><button class="btn-ghost">Sửa</button> <button class="btn-danger">Khoá</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- UC07: SCHEDULE -->
+  <section class="uc-card" id="uc07">
+    <h2><span class="uc-id">UC07</span> Lịch thi đấu</h2>
+    <div class="filters">
+      <select><option>Mùa 2025</option></select>
+      <select><option>V-League</option></select>
+      <select><option>Tất cả đội</option></select>
+      <input type="date">
+    </div>
+    <div class="match-card">
+      <div><strong>Team A vs Team B</strong><p class="muted">12/12/2025 • 19:00 • Sân Mỹ Đình</p></div>
+      <button class="button">Mua vé</button>
+    </div>
+  </section>
+
+  <!-- UC08: RESULTS & RANKINGS -->
+  <section class="uc-card" id="uc08">
+    <h2><span class="uc-id">UC08</span> Kết quả & Bảng xếp hạng</h2>
+    <h3>Kết quả gần đây</h3>
+    <table class="table"><tbody>
+      <tr><td>12/12</td><td>Team A vs B</td><td>2 - 1</td></tr>
+    </tbody></table>
+    <h3 class="mt-2">Bảng xếp hạng</h3>
+    <table class="table"><tbody>
+      <tr><td>1</td><td>Team A</td><td>5</td><td>4</td><td>1</td><td>0</td><td>+6</td><td>13</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- UC09: REGISTER TOURNAMENT -->
+  <section class="uc-card" id="uc09">
+    <h2><span class="uc-id">UC09</span> Đăng ký tham gia giải</h2>
+    <select><option>Giải Hạng Nhất 2025</option></select>
+    <input placeholder="Tên đội" class="mt-1">
+    <textarea rows="5" placeholder="Danh sách cầu thủ..." class="mt-1"></textarea>
+    <div class="actions"><button class="button">Gửi hồ sơ</button><button class="btn-ghost">Upload tài liệu</button></div>
+  </section>
+
+  <!-- UC10: MANAGE REGISTRATION -->
+  <section class="uc-card" id="uc10">
+    <h2><span class="uc-id">UC10</span> Quản lý hồ sơ đăng ký</h2>
+    <table class="table">
+      <thead><tr><th>Tên đội</th><th>Giải</th><th>Ngày gửi</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+      <tbody>
+        <tr><td>Team A</td><td>Hạng Nhất 2025</td><td>05/10/2025</td><td>Submitted</td><td><button class="button">Duyệt</button> <button class="btn-ghost">Yêu cầu bổ sung</button></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- UC11: TEAM MANAGEMENT -->
+  <section class="uc-card" id="uc11">
+    <h2><span class="uc-id">UC11</span> Quản lý đội</h2>
+    <label>Tên đội</label><input value="Team A">
+    <label class="mt-1">Danh sách cầu thủ</label>
+    <table class="table mt-1">
+      <thead><tr><th>Tên</th><th>Số áo</th><th>Vị trí</th><th>Hành động</th></tr></thead>
+      <tbody><tr><td>Nguyễn A</td><td>10</td><td>FW</td><td><button class="btn-ghost">Sửa</button></td></tr></tbody>
+    </table>
+    <button class="button mt-1">Thêm cầu thủ</button>
+  </section>
+
+  <!-- UC12: TOURNAMENT MANAGEMENT -->
+  <section class="uc-card" id="uc12">
+    <h2><span class="uc-id">UC12</span> Quản lý giải đấu</h2>
+    <label>Tên giải</label><input placeholder="Giải hạng Nhất 2025">
+    <div class="row mt-1">
+      <div><label>Số đội</label><input type="number" value="16"></div>
+      <div><label>Thể thức</label><select><option>Vòng tròn</option><option>Knock-out</option></select></div>
+    </div>
+    <button class="button mt-2">Lưu cấu hình</button>
+  </section>
+
+  <!-- UC13: CREATE SEASON -->
+  <section class="uc-card" id="uc13">
+    <h2><span class="uc-id">UC13</span> Tạo mùa giải</h2>
+    <label>Tên mùa</label><input placeholder="Mùa 2025">
+    <div class="row mt-1">
+      <div><label>Ngày bắt đầu</label><input type="date"></div>
+      <div><label>Ngày kết thúc</label><input type="date"></div>
+    </div>
+    <button class="button mt-2">Lưu & Công bố</button>
+  </section>
+
+  <!-- UC14: CREATE SCHEDULE -->
+  <section class="uc-card" id="uc14">
+    <h2><span class="uc-id">UC14</span> Tạo lịch thi đấu</h2>
+    <div class="row">
+      <select><option>Auto</option><option>Manual</option></select>
+      <button class="button">Sinh lịch</button>
+    </div>
+    <label class="mt-1 muted">Lịch nháp</label>
+    <table class="table mt-1">
+      <thead><tr><th>Ngày</th><th>Trận</th><th>Sân</th><th>Thao tác</th></tr></thead>
+      <tbody><tr><td>12/12</td><td>Team A vs B</td><td>Mỹ Đình</td><td><button class="btn-ghost">Sửa</button></td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- UC15: UPDATE RESULTS -->
+  <section class="uc-card" id="uc15">
+    <h2><span class="uc-id">UC15</span> Cập nhật kết quả</h2>
+    <label>Chọn trận</label><select><option>Team A vs Team B</option></select>
+    <label class="mt-1">Nhập sự kiện (phút, cầu thủ, loại)</label>
+    <textarea rows="5" placeholder="12, Nguyễn A, Goal"></textarea>
+    <div class="actions mt-1">
+      <button class="button">Lưu nháp</button>
+      <button class="btn-ghost">Finalize</button>
+    </div>
+  </section>
+
+  <!-- UC16: VIEW REPORTS -->
+  <section class="uc-card" id="uc16">
+    <h2><span class="uc-id">UC16</span> Báo cáo thống kê</h2>
+    <label>Loại báo cáo</label>
+    <select><option>Bảng xếp hạng theo vòng</option><option>Doanh thu bán vé</option></select>
+    <div class="row mt-1">
+      <input type="date"><input type="date">
+    </div>
+    <div class="actions mt-1">
+      <button class="button">Xem báo cáo</button>
+      <button class="btn-ghost">Xuất Excel</button>
+    </div>
+  </section>
+
+  <!-- UC17: NEWS MANAGEMENT -->
+  <section class="uc-card" id="uc17">
+    <h2><span class="uc-id">UC17</span> Tạo tin / Thông báo</h2>
+    <label>Tiêu đề</label><input>
+    <label class="mt-1">Nội dung</label><textarea rows="5"></textarea>
+    <label class="mt-1">Phạm vi</label><select><option>Toàn hệ thống</option><option>Theo giải</option></select>
+    <div class="actions mt-1">
+      <button class="button">Xuất bản</button>
+      <button class="btn-ghost">Lưu nháp</button>
+    </div>
+  </section>
+
+  <!-- UC18: PURCHASE TICKET -->
+  <section class="uc-card" id="uc18">
+    <h2><span class="uc-id">UC18</span> Mua vé trận đấu</h2>
+    <h3>Team A vs Team B • 12/12/2025 • Mỹ Đình</h3>
+    <div class="ticket-grid">
+      <div>
+        <h4>Hạng vé</h4>
+        <div class="row">
+          <div class="ticket-type">
+            <strong>VIP</strong><p>300.000₫ • Còn 20</p>
+            <button class="button">Chọn</button>
+          </div>
+          <div class="ticket-type">
+            <strong>Standard</strong><p>150.000₫ • Còn 50</p>
+            <button class="btn-ghost">Chọn</button>
+          </div>
+        </div>
+        <h4 class="mt-2">Chọn ghế</h4>
+        <div class="seats">
+          <div class="seat">A1</div><div class="seat selected">A2</div><div class="seat occupied">A3</div>
+          <div class="seat">A4</div><div class="seat">A5</div><div class="seat">A6</div>
+        </div>
+      </div>
+      <div class="summary">
+        <div class="card">
+          <p>Tổng tiền</p>
+          <strong style="font-size:24px">300.000₫</strong>
+          <button class="button mt-1">Thanh toán</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UC19: TICKET CONFIG -->
+  <section class="uc-card" id="uc19">
+    <h2><span class="uc-id">UC19</span> Cấu hình & Quản lý vé</h2>
+    <label>Tên hạng vé</label><input>
+    <div class="row mt-1">
+      <div><label>Giá</label><input type="number"></div>
+      <div><label>Số lượng</label><input type="number"></div>
+    </div>
+    <div class="actions mt-1">
+      <button class="button">Lưu</button>
+      <button class="btn-ghost">Publish</button>
+    </div>
+  </section>
+
+  <!-- UC20: CHECKIN -->
+  <section class="uc-card" id="uc20">
+    <h2><span class="uc-id">UC20</span> Check-in vé</h2>
+    <div class="row">
+      <select><option>Team A vs Team B</option></select>
+      <button class="button">Quét QR</button>
+    </div>
+    <label class="mt-1">Nhập mã vé thủ công</label><input>
+    <button class="button mt-1">Check-in</button>
+  </section>
+
+  <!-- UC21: REFUND/EXCHANGE -->
+  <section class="uc-card" id="uc21">
+    <h2><span class="uc-id">UC21</span> Hoàn / Đổi vé</h2>
+    <table class="table">
+      <thead><tr><th>Mã vé</th><th>Trận</th><th>Hành động</th></tr></thead>
+      <tbody><tr><td>ABC123</td><td>Team A vs B</td><td><button class="button">Yêu cầu hoàn</button> <button class="btn-ghost">Đổi vé</button></td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- UC22: SALES REPORT -->
+  <section class="uc-card" id="uc22">
+    <h2><span class="uc-id">UC22</span> Báo cáo bán vé</h2>
+    <div class="row">
+      <select><option>Chọn giải</option></select>
+      <input type="date"><input type="date">
+    </div>
+    <div class="actions mt-1">
+      <button class="button">Xem báo cáo</button>
+      <button class="btn-ghost">Xuất PDF</button>
+    </div>
+    <p class="muted mt-1">Tổng doanh thu • Vé đã bán • Vé còn</p>
+  </section>
+
+  <!-- UC23: SEND REMINDER -->
+  <section class="uc-card" id="uc23">
+    <h2><span class="uc-id">UC23</span> Gửi nhắc nhở vé</h2>
+    <p class="muted">Hệ thống chạy job tự động (mô phỏng UI để cấu hình)</p>
+    <label class="mt-1">Lịch nhắc</label>
+    <select><option>24 giờ trước</option><option>2 giờ trước</option></select>
+    <button class="button mt-1">Lưu</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2025 Football Tournament Management System – 23 Use Cases in 1 File</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
